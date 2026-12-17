@@ -4,7 +4,11 @@
 
 A link redirector plus same-tab tools: every link opens in the same tab, never a new tab.
 
-在线页面：https://zxvdfgdev.github.io/website-redirector/
+## 👉 打开链接跳转器
+
+**[点这里打开跳转器（同标签页）](https://zxvdfgdev.github.io/website-redirector/)**
+
+GitHub 会去掉链接的 `target` 属性，所以 README 里的链接本来就在当前标签页打开，不会开新标签。如果你的浏览器还是开了新标签，先点书签工具「同标签打开」再点这个链接（见用法二），或者复制地址到地址栏：`https://zxvdfgdev.github.io/website-redirector/`
 
 ## 为什么光靠跳转器不够
 
