@@ -8,74 +8,46 @@
   *{box-sizing:border-box}
   body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f5f5f7;color:#1d1d1f;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px}
   .card{background:#fff;border-radius:18px;padding:28px;max-width:480px;width:100%;box-shadow:0 4px 24px rgba(0,0,0,.08)}
-  h1{font-size:22px;margin:0 0 6px}
-  p{color:#6e6e73;font-size:14px;margin:0 0 18px;line-height:1.5}
+  h1{font-size:22px;margin:0 0 18px}
+  p{color:#6e6e73;font-size:14px;margin:14px 0 0;line-height:1.5}
   form{display:flex;gap:8px}
   input{flex:1;padding:12px 14px;border:1px solid #d2d2d7;border-radius:12px;font-size:16px;outline:none}
   input:focus{border-color:#0071e3}
   button{padding:12px 18px;border:0;border-radius:12px;background:#0071e3;color:#fff;font-size:16px;cursor:pointer}
   .err{color:#d70015;font-size:14px;margin-top:12px;display:none}
-  .hint{font-size:12px;color:#86868b;margin-top:16px;word-break:break-all;line-height:1.6}
+  .bm{display:inline-block;padding:10px 16px;background:#1d1d1f;color:#fff;border-radius:12px;text-decoration:none;font-size:15px}
 </style>
 </head>
 <body>
 <div class="card">
   <h1>链接跳转器</h1>
-  <p>输入网址，在当前标签页打开，不会打开新标签页。</p>
   <form id="f">
     <input id="u" type="text" placeholder="example.com" autocomplete="off" autocapitalize="off" spellcheck="false">
     <button type="submit">前往</button>
   </form>
   <div class="err" id="e"></div>
-  <div class="hint">也可以直接用参数跳转：<br>?url=https://example.com</div>
-
-  <hr style="border:0;border-top:1px solid #e5e5ea;margin:22px 0">
-  <h2 style="font-size:17px;margin:0 0 8px">全程一个标签页（Google → GitHub → 任意链接）</h2>
-  <p>跳转器只能管自己这一跳。Google、GitHub 页面上的链接带 <code>target="_blank"</code> 时，浏览器会在新标签打开，目标网页阻止不了。要全程同标签，必须在你正在看的页面上动手，下面二选一：</p>
-  <p><b>方法一：书签（不用装扩展）</b><br>
-  把下面这个按钮拖到书签栏。以后在任意页面（Google、GitHub 都行）先点一下这个书签，之后点任何链接都同标签打开，不开新标签。换个页面要再点一次。</p>
-  <p><a href="javascript:(function(){if(window.__sameTab)return;window.__sameTab=1;window.open=function(u){if(u)location.href=u;return%20window};function%20fix(r){(r.querySelectorAll?r.querySelectorAll('a[target],area[target],form[target],base[target]'):[]).forEach(function(e){e.removeAttribute('target')})}fix(document);new%20MutationObserver(function(){fix(document)}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['target']});document.addEventListener('click',function(e){var%20a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var%20h=a.getAttribute('href');if(!h||h[0]=='#'||/%5E(javascript|mailto|tel):/i.test(h))return;if(e.button||e.metaKey||e.ctrlKey||e.shiftKey){e.preventDefault();e.stopPropagation();location.href=a.href}else%20a.removeAttribute('target')},true);document.addEventListener('auxclick',function(e){var%20a=e.target.closest&&e.target.closest('a[href]');if(a){e.preventDefault();e.stopPropagation();location.href=a.href}},true);alert('%E5%90%8C%E6%A0%87%E7%AD%BE%E6%A8%A1%E5%BC%8F%E5%B7%B2%E5%BC%80')})()" style="display:inline-block;padding:10px 16px;background:#1d1d1f;color:#fff;border-radius:12px;text-decoration:none;font-size:15px">同标签打开</a></p>
-  <p><b>方法二：Userscript（自动生效，推荐）</b><br>
-  浏览器装了 Tampermonkey / Violentmonkey 等扩展的话，安装 <a href="same-tab.user.js">same-tab.user.js</a>，之后所有页面自动同标签，不用每次点书签。</p>
-  <p style="font-size:13px">限制：跨域 iframe 里面的链接管不了；浏览器自己强制开新标签的（比如某些下载、支付弹窗）也管不了。</p>
+  <p><a class="bm" href="javascript:(function(){if(window.__sameTab)return;window.__sameTab=1;window.open=function(u){if(u)location.href=u;return%20window};function%20fix(r){(r.querySelectorAll?r.querySelectorAll('a[target],area[target],form[target],base[target]'):[]).forEach(function(e){e.removeAttribute('target')})}fix(document);new%20MutationObserver(function(){fix(document)}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['target']});document.addEventListener('click',function(e){var%20a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var%20h=a.getAttribute('href');if(!h||h[0]=='#'||/%5E(javascript|mailto|tel):/i.test(h))return;if(e.button||e.metaKey||e.ctrlKey||e.shiftKey){e.preventDefault();e.stopPropagation();location.href=a.href}else%20a.removeAttribute('target')},true);document.addEventListener('auxclick',function(e){var%20a=e.target.closest&&e.target.closest('a[href]');if(a){e.preventDefault();e.stopPropagation();location.href=a.href}},true);alert('%E5%90%8C%E6%A0%87%E7%AD%BE%E6%A8%A1%E5%BC%8F%E5%B7%B2%E5%BC%80')})()">同标签打开</a> 拖到书签栏，在任意页面点一下，之后链接都同标签打开。</p>
+  <p>自动版：装 <a href="same-tab.user.js">same-tab.user.js</a>（需 Tampermonkey / Violentmonkey）。</p>
 </div>
 <script>
 function normalize(raw){
   if(!raw) return null;
-  let s = String(raw).trim();
-  if(!s) return null;
-  // Block dangerous schemes
-  if(/^(javascript|data|vbscript|file|blob):/i.test(s)) return null;
-  if(!/^[a-z][a-z0-9+.-]*:/i.test(s)) s = 'https://' + s;
+  let s=String(raw).trim();
+  if(!s||/^(javascript|data|vbscript|file|blob):/i.test(s)) return null;
+  if(!/^[a-z][a-z0-9+.-]*:/i.test(s)) s='https://'+s;
   let url;
-  try{ url = new URL(s); }catch(e){ return null; }
-  if(url.protocol !== 'http:' && url.protocol !== 'https:') return null;
-  return url.href;
+  try{url=new URL(s)}catch(e){return null}
+  return (url.protocol==='http:'||url.protocol==='https:')?url.href:null;
 }
 function go(raw){
-  const target = normalize(raw);
-  if(!target){
-    const e=document.getElementById('e');
-    e.textContent='网址不对，检查一下再试。';
-    e.style.display='block';
-    return false;
-  }
-  // Same-tab navigation only. Never window.open / target=_blank.
-  location.replace(target);
-  return true;
+  const t=normalize(raw);
+  if(!t){const e=document.getElementById('e');e.textContent='网址不对。';e.style.display='block';return}
+  location.replace(t);
 }
-// ?url= auto redirect (also support ?u=)
-const params = new URLSearchParams(location.search);
-const paramUrl = params.get('url') || params.get('u');
-if(paramUrl){
-  let decoded = paramUrl;
-  try{ decoded = decodeURIComponent(paramUrl); }catch(e){}
-  go(decoded);
-}
-document.getElementById('f').addEventListener('submit', function(ev){
-  ev.preventDefault();
-  go(document.getElementById('u').value);
-});
+const p=new URLSearchParams(location.search);
+const q=p.get('url')||p.get('u');
+if(q){let d=q;try{d=decodeURIComponent(q)}catch(e){}go(d)}
+document.getElementById('f').addEventListener('submit',function(ev){ev.preventDefault();go(document.getElementById('u').value)});
 </script>
 </body>
 </html>
